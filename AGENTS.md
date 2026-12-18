@@ -14,7 +14,7 @@ This is the personal resume and portfolio site of Ali Mostaghimi, Senior Android
 1. **No location, anywhere.** Don't add a city, country, address or time zone to any page, meta tag, image or file, even if a source (LinkedIn, the CV PDF) shows one.
 2. **No phone number.** Contact is by email, LinkedIn and GitHub only. Check screenshots for visible phone numbers before adding them.
 3. **Facts only from Ali or his real sources** (his CV, LinkedIn, GitHub, or what he says in chat). Never invent numbers, roles, dates, employers, quotes or skills. Don't combine two figures into a new one (for example, don't add two savings figures into a total). If a fact is unconfirmed, ask him or leave it out.
-4. **Recommendations are quoted word for word** in their original English, on every page, including `fa.html`. Only the role and relationship lines are translated.
+4. **Recommendations are quoted word for word** in their original English on `index.html` and `/cv`. On `fa.html` they are shown as faithful Persian translations (`testimonialMeta` in `i18n-fa.js`), labelled as translated from LinkedIn. Do not add, drop or soften anything in a translation, and update it whenever the English original changes.
 5. **The `/cv` page is for employers only.** It must not mention services, freelance availability, budgets or project inquiries. The freelance job in the experience timeline (2019–2020) stays, because it is work history.
 6. **Persian text is formal** (رسمی), and dates on `fa.html` are Gregorian years.
 

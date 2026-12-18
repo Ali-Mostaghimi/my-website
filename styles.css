@@ -449,6 +449,7 @@ a.co-logo:hover { transform: scale(1.06); }
 [dir="rtl"] .case-kpi { text-align: left; }
 [dir="rtl"] .lang em { text-align: left; }
 [dir="rtl"] .quote blockquote { text-align: left; }
+[dir="rtl"] .quote blockquote[dir="rtl"] { text-align: right; }
 
 @media (max-width: 820px) {
   [dir="rtl"] .chip-1 { right: -14px; } [dir="rtl"] .chip-2 { left: -14px; }

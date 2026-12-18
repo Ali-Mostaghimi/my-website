@@ -282,7 +282,8 @@ function renderTestimonials() {
   for (const t of TESTIMONIALS) {
     const fig = el("figure", "quote");
     const bq = el("blockquote");
-    bq.lang = "en"; bq.dir = "ltr";
+    // Quotes are English unless a translation (I18N.testimonialMeta) sets lang.
+    bq.lang = t.lang || "en"; bq.dir = t.lang === "fa" ? "rtl" : "ltr";
     t.quote.forEach(par => bq.append(el("p", null, par)));
     fig.append(bq);
     if (t.quote.join(" ").length > 420) {
@@ -298,7 +299,7 @@ function renderTestimonials() {
     const cap = el("figcaption");
     const initials = t.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
     const who = el("div");
-    who.append(el("strong", null, t.name), el("span", null, t.role), el("em", null, t.relation));
+    who.append(el("strong", null, t.displayName || t.name), el("span", null, t.role), el("em", null, t.relation));
     cap.append(el("span", "avatar", initials), who);
     fig.append(cap);
     grid.append(fig);
