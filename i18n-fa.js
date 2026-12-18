@@ -12,6 +12,7 @@ window.I18N = {
     allRecs: "همه توصیه‌نامه‌ها در لینکدین ←",
     showMoreWork: "نمایش {n} پروژه دیگر",
     showFewerWork: "نمایش کمتر",
+    backToTop: "بازگشت به بالا",
   },
   companies: {
     torob: "ترب",

@@ -182,6 +182,7 @@ const T = Object.assign({
   allRecs: "See all recommendations on LinkedIn →",
   showMoreWork: "Show {n} more projects",
   showFewerWork: "Show fewer",
+  backToTop: "Back to top",
 }, I18N.labels);
 if (I18N.companies) Object.assign(COMPANIES, I18N.companies);
 // Work cards shown before "Show more", in this order. The rest follow.
@@ -407,3 +408,25 @@ window.addEventListener("scroll", () => {
 document.querySelectorAll(".path").forEach(a => a.addEventListener("click", () => {
   document.getElementById("topicSelect").value = a.dataset.topic;
 }));
+
+// Back to top. "#top" is the sticky header, which the browser treats as
+// already visible, so links to it are handled here. The floating button
+// appears once the visitor has scrolled down.
+(function backToTop() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const toTop = e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    history.replaceState(null, "", location.pathname + location.search);
+  };
+  document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener("click", toTop));
+  const fab = el("button", "to-top", "↑");
+  fab.type = "button";
+  fab.setAttribute("aria-label", T.backToTop);
+  fab.title = T.backToTop;
+  fab.addEventListener("click", toTop);
+  document.body.append(fab);
+  const update = () => fab.classList.toggle("show", window.scrollY > 600);
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+})();
