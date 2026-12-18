@@ -114,6 +114,7 @@ ul { list-style: none; }
 .chip-1 { top: 10%; left: -36px; }
 .chip-2 { bottom: 16%; right: -40px; }
 .chip-3 { bottom: -14px; left: 18%; }
+.chip-4 { top: -14px; right: 14%; }
 
 /* STATS */
 .stats { padding: 8px 0 64px; }
@@ -431,6 +432,8 @@ a.co-logo:hover { transform: scale(1.06); }
 [dir="rtl"] .chip-1 { left: auto; right: -36px; }
 [dir="rtl"] .chip-2 { right: auto; left: -40px; }
 [dir="rtl"] .chip-3 { left: auto; right: 18%; }
+[dir="rtl"] .chip-4 { right: auto; left: 14%; }
+[dir="rtl"] .chip { font-family: "Vazirmatn", "Inter", sans-serif; }
 
 [dir="rtl"] .looking li { padding: 6px 22px 6px 0; }
 [dir="rtl"] .looking li::before { content: "←"; left: auto; right: 0; }
