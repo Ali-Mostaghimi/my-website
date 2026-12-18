@@ -1,0 +1,28 @@
+# alimostaghimi.ir
+
+Personal resume and portfolio site of Ali Mostaghimi. Plain HTML, CSS and JavaScript, no build step.
+
+## Files
+
+| File | What it holds |
+|---|---|
+| `index.html` | English page |
+| `fa.html` | Persian page (right-to-left) |
+| `styles.css` | Styles for both pages |
+| `script.js` | Recommendations, work project cards (English), contact form, theme |
+| `i18n-fa.js` | Persian texts for the work project cards and labels |
+| `assets/` | Photo, CV PDF, company logos, project screenshots |
+
+## Common edits
+
+- **Work project photos:** put an image in `assets/work/` with the file name listed in `script.js` (for example `torob-map-tiles.png`). Until the file exists, the card shows its key number instead.
+- **Replace the CV:** overwrite `assets/Ali-Mostaghimi-Resume.pdf`.
+- **Recommendations:** edit the `TESTIMONIALS` list in `script.js` (and `testimonialMeta` in `i18n-fa.js` for the Persian role lines).
+
+## Run locally
+
+```bash
+python3 -m http.server 8765
+```
+
+Then open http://127.0.0.1:8765.
