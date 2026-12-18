@@ -168,6 +168,9 @@ const WORK_PROJECTS = [
 // relation lines of the recommendations. English is the default.
 // ---------------------------------------------------------------
 const I18N = window.I18N || {};
+// Pages in a subfolder (like /cv/) set window.ASSET_BASE = "../"
+// so image paths in this file still point at the site's assets/.
+const BASE = window.ASSET_BASE || "";
 const T = Object.assign({
   all: "All",
   challenge: "Challenge",
@@ -224,15 +227,14 @@ function renderWork() {
     media.append(ph);
     const img = new Image();
     img.alt = p.title;
-    img.loading = "lazy";
     img.onload = () => { media.classList.remove("noimg"); media.prepend(img); };
-    img.src = p.image;
+    img.src = BASE + p.image;
 
     const body = el("div", "w-body");
     const co = el("span", "w-company");
     if (LOGOS[p.company]) {
       const lg = new Image();
-      lg.src = LOGOS[p.company]; lg.alt = ""; lg.className = "w-logo";
+      lg.src = BASE + LOGOS[p.company]; lg.alt = ""; lg.className = "w-logo";
       co.append(lg);
     }
     co.append(document.createTextNode(COMPANIES[p.company]));
@@ -325,7 +327,7 @@ document.getElementById("menuBtn").addEventListener("click", () => navLinks.clas
 navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
 
 // Contact form → mailto
-document.getElementById("contactForm").addEventListener("submit", e => {
+document.getElementById("contactForm")?.addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target);
   const subject = `[${f.get("topic")}] from ${f.get("name")}`;

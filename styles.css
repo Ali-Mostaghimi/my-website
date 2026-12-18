@@ -454,3 +454,7 @@ a.co-logo:hover { transform: scale(1.06); }
 }
 [dir="rtl"] .stat strong[dir="ltr"], [dir="rtl"] .w-kpi strong[dir="ltr"] { text-align: right; }
 [dir="rtl"] .case-kpi strong[dir="ltr"] { text-align: left; }
+
+/* CV PAGE CONTACT */
+.cv-contact > p:not(.eyebrow) { color: var(--muted); font-size: 17px; }
+.cv-contact .hero-cta { margin: 24px 0 8px; }
