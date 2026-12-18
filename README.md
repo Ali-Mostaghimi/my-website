@@ -12,7 +12,8 @@ Personal resume and portfolio site of Ali Mostaghimi. Plain HTML, CSS and JavaSc
 | `styles.css` | Styles for both pages |
 | `script.js` | Recommendations, work project cards (English), contact form, theme |
 | `i18n-fa.js` | Persian texts for the work project cards and labels |
-| `assets/` | Photo, CV PDF, company logos, project screenshots |
+| `assets/` | Photo, CV PDF, fonts, company logos, project screenshots |
+| `AGENTS.md` | Project rules for AI assistants (`CLAUDE.md` points to it) |
 
 ## Common edits
 
