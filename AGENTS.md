@@ -56,6 +56,14 @@ Content shared through JavaScript only needs one edit:
 - Right-to-left: put overrides under `[dir="rtl"]` in `styles.css`. Numbers mixed with Latin letters or symbols (22M+, $92K, ~73%) need `dir="ltr"`, or `metricEl()` in `script.js`, or they display scrambled.
 - Work project photos go in `assets/work/` with the file names listed in `WORK_PROJECTS`. A card without its image shows its key number instead.
 
+## Contact form backend
+
+- The form on `index.html` and `fa.html` POSTs JSON to a Cloudflare Worker (`worker/src/index.js`), which sends the message to Ali on Telegram. Setup steps for Ali are in `worker/SETUP.md` (Persian).
+- `CONTACT_ENDPOINT` in `script.js` turns this on. While it is empty, or when sending fails, the form falls back to the visitor's email app (mailto), so no message is lost.
+- The Worker must use the custom domain `api.alimostaghimi.ir`, never `workers.dev`: `workers.dev` is filtered in Iran.
+- **Never put the Telegram token, chat id or any other secret in the repository.** They are Worker secrets (`wrangler secret put`). The `worker/` folder is public: the repository is public and GitHub Pages serves it too.
+- To change who may send messages, edit `ALLOWED_ORIGINS` in `worker/wrangler.toml` and redeploy.
+
 ## Check before you commit
 
 1. Run a local server and open all three pages:
@@ -72,4 +80,4 @@ Content shared through JavaScript only needs one edit:
 
 - GitHub Pages serves the `main` branch of `Ali-Mostaghimi/my-website`. Pushing to `main` publishes the site within about a minute.
 - **Don't delete or edit `CNAME` or `.nojekyll`.** `CNAME` holds the custom domain.
-- DNS is managed on Liara: four A records for the root domain pointing to GitHub Pages, and `www` as a CNAME to `ali-mostaghimi.github.io`.
+- DNS is moving from Liara to Cloudflare (needed for the Worker): four A records for the root domain pointing to GitHub Pages, and `www` as a CNAME to `ali-mostaghimi.github.io`, all DNS only (proxy off). `api.alimostaghimi.ir` is the Worker's custom domain.

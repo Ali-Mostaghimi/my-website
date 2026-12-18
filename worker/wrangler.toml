@@ -1,0 +1,17 @@
+name = "alimostaghimi-contact"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Serve the Worker on your own domain. workers.dev is filtered in Iran.
+workers_dev = false
+routes = [
+  { pattern = "api.alimostaghimi.ir", custom_domain = true }
+]
+
+[vars]
+# Pages allowed to send messages. 127.0.0.1:8765 is the local preview.
+ALLOWED_ORIGINS = "https://alimostaghimi.ir,https://www.alimostaghimi.ir,http://127.0.0.1:8765"
+
+# Secrets, set once with:
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put TELEGRAM_CHAT_ID

@@ -487,3 +487,11 @@ a.co-logo:hover { transform: scale(1.06); }
 .to-top:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 [dir="rtl"] .to-top { right: auto; left: 24px; }
 @media (max-width: 820px) { .to-top { right: 16px; bottom: 16px; } [dir="rtl"] .to-top { left: 16px; } }
+
+/* CONTACT FORM STATUS */
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-form { position: relative; }
+.form-note.ok { color: var(--accent); font-weight: 600; }
+.form-note.err { color: #e5484d; }
+.form-note a { color: var(--accent); font-weight: 600; }
+.contact-form button[disabled] { opacity: .6; cursor: wait; }

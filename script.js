@@ -183,6 +183,11 @@ const T = Object.assign({
   showMoreWork: "Show {n} more projects",
   showFewerWork: "Show fewer",
   backToTop: "Back to top",
+  formNote: "Your message comes straight to me.",
+  formSending: "Sending…",
+  formSent: "Thanks! Your message was sent. I'll get back to you by email.",
+  formFailed: "The message couldn't be sent. You can send it from your email app instead:",
+  formEmailLink: "Send by email",
 }, I18N.labels);
 if (I18N.companies) Object.assign(COMPANIES, I18N.companies);
 // Work cards shown before "Show more", in this order. The rest follow.
@@ -364,18 +369,71 @@ const navLinks = document.getElementById("navLinks");
 document.getElementById("menuBtn").addEventListener("click", () => navLinks.classList.toggle("open"));
 navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
 
-// Contact form → mailto
-document.getElementById("contactForm")?.addEventListener("submit", e => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const subject = `[${f.get("topic")}] from ${f.get("name")}`;
-  const extra = [
-    f.get("company") && `Company: ${f.get("company")}`,
-    f.get("budget") && `Budget & timeline: ${f.get("budget")}`,
-  ].filter(Boolean).join("\n");
-  const body = `${f.get("message")}\n\n${extra ? extra + "\n\n" : ""}— ${f.get("name")} (${f.get("email")})`;
-  window.location.href = `mailto:alimostaghimi.bo@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-});
+// Contact form. Sends the message as JSON to the Cloudflare Worker in
+// worker/ (see worker/SETUP.md). While CONTACT_ENDPOINT is empty, or when
+// sending fails, the visitor can send the message from their email app.
+const CONTACT_ENDPOINT = window.CONTACT_ENDPOINT ?? "";
+(function contactForm() {
+  const form = document.getElementById("contactForm");
+  if (!form) return;
+  const startedAt = Date.now();
+  const note = form.querySelector(".form-note");
+  const btn = form.querySelector('button[type="submit"]');
+
+  // Hidden field that people never see; bots that fill it are ignored.
+  const hp = el("label", "hp");
+  hp.setAttribute("aria-hidden", "true");
+  const hpInput = el("input");
+  Object.assign(hpInput, { name: "website", tabIndex: -1, autocomplete: "off" });
+  hp.append("Website", hpInput);
+  form.prepend(hp);
+
+  if (CONTACT_ENDPOINT && note) note.textContent = T.formNote;
+
+  const mailto = f => {
+    const subject = `[${f.get("topic")}] from ${f.get("name")}`;
+    const extra = [
+      f.get("company") && `Company: ${f.get("company")}`,
+      f.get("budget") && `Budget & timeline: ${f.get("budget")}`,
+    ].filter(Boolean).join("\n");
+    const body = `${f.get("message")}\n\n${extra ? extra + "\n\n" : ""}— ${f.get("name")} (${f.get("email")})`;
+    return `mailto:alimostaghimi.bo@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  const status = (kind, text, href) => {
+    if (!note) return;
+    note.className = "form-note" + (kind ? " " + kind : "");
+    note.textContent = text;
+    if (href) {
+      const a = el("a", null, T.formEmailLink);
+      a.href = href;
+      note.append(" ", a);
+    }
+  };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    if (!CONTACT_ENDPOINT) { window.location.href = mailto(f); return; }
+    btn.disabled = true;
+    status("", T.formSending);
+    try {
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...Object.fromEntries(f), startedAt, lang: document.documentElement.lang, page: location.pathname }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) throw new Error(out.error || String(res.status));
+      form.reset();
+      status("ok", T.formSent);
+    } catch (_) {
+      status("err", T.formFailed, mailto(f));
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
 
 document.getElementById("year").textContent = new Date().getFullYear();
 

@@ -13,6 +13,7 @@ Personal resume and portfolio site of Ali Mostaghimi. Plain HTML, CSS and JavaSc
 | `script.js` | Recommendations, work project cards (English), contact form, theme |
 | `i18n-fa.js` | Persian texts for the work project cards and labels |
 | `assets/` | Photo, CV PDF, fonts, company logos, project screenshots |
+| `worker/` | Contact form backend on Cloudflare Workers; setup steps in `worker/SETUP.md` |
 | `AGENTS.md` | Project rules for AI assistants (`CLAUDE.md` points to it) |
 
 ## Common edits
