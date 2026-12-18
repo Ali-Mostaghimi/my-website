@@ -233,6 +233,20 @@
       <h2>Built on my own time</h2>
       <div class="projects-grid">
         <article class="project">
+          <div class="p-img"><img src="assets/projects/diacoo.png" alt="Diacoo daily dashboard" loading="lazy"></div>
+          <div class="p-body">
+            <h3>Diacoo</h3>
+            <p class="p-sub">Diabetes companion: web, Android and API</p>
+            <dl>
+              <dt>Problem</dt><dd>People living with diabetes need a simple way to log glucose, meals, insulin and activity, and a reminder at the right time of day.</dd>
+              <dt>What I did</dt><dd>Built the whole product myself: a Django and PostgreSQL API, a bilingual (Persian/English) React web app, and an Android app with native reminders, all shipped with Docker.</dd>
+              <dt>Result</dt><dd>A complete full-stack product with separate accounts, a daily dashboard, trends and reminders, from the server to the phone.</dd>
+            </dl>
+            <ul class="tags"><li>Django</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Kotlin</li></ul>
+            <a class="p-link" href="https://github.com/Ali-Mostaghimi/diacoo" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+        <article class="project">
           <div class="p-img"><img src="assets/projects/tapflow.png" alt="TapFlow tap card screen" loading="lazy"></div>
           <div class="p-body">
             <h3>TapFlow</h3>
@@ -260,20 +274,6 @@
             <a class="p-link" href="https://github.com/Ali-Mostaghimi/Currency-Exchanger" target="_blank" rel="noopener">View on GitHub →</a>
           </div>
         </article>
-        <article class="project">
-          <div class="p-img"><img src="assets/projects/instagram.png" alt="InstagramMVVM app screen" loading="lazy"></div>
-          <div class="p-body">
-            <h3>InstagramMVVM</h3>
-            <p class="p-sub">Photo-sharing app</p>
-            <dl>
-              <dt>Problem</dt><dd>Practice a production-like stack on a familiar social product.</dd>
-              <dt>What I did</dt><dd>Auth, feed, likes, profile editing and photo sharing with MVVM, RxJava, Room and Dagger 2.</dd>
-              <dt>Result</dt><dd>A unidirectional, testable architecture I later used at work.</dd>
-            </dl>
-            <ul class="tags"><li>Kotlin</li><li>RxJava</li><li>Dagger 2</li></ul>
-            <a class="p-link" href="https://github.com/Ali-Mostaghimi/InstagramMVVM" target="_blank" rel="noopener">View on GitHub →</a>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -283,43 +283,32 @@
     <div class="container">
       <p class="eyebrow">Work with me</p>
       <h2>How I can help your team or business</h2>
-      <p class="section-lead">I work with founders, product teams and businesses that need a practical technical partner, whether that's launching a product, improving an existing one, or automating a repetitive workflow.</p>
+      <p class="section-lead">Websites, apps and automation for founders, teams and businesses.</p>
       <div class="services-grid">
         <article class="service">
           <span class="s-icon">◆</span>
           <h3>MVP &amp; product development</h3>
-          <p>Clarify the problem and the core user journeys, define scope, architecture and API contracts, then build, test and iterate on an Android app or web product.</p>
-          <p class="s-proof">Built 0→1 apps at MCI and Bitanik</p>
-        </article>
-        <article class="service">
-          <span class="s-icon">▲</span>
-          <h3>Android engineering</h3>
-          <p>Kotlin and Jetpack Compose apps, architecture, modernizing legacy code without stopping delivery, complex UI and production reliability.</p>
-          <p class="s-proof">~60% of Snappfood's courier flows modernized, no dev freeze</p>
+          <p>Turning your idea into a first working version: deciding what to build first, then designing, building and launching it.</p>
         </article>
         <article class="service">
           <span class="s-icon">●</span>
           <h3>Web development</h3>
-          <p>Responsive websites and web apps with React, Next.js and TypeScript, at the level of complexity your project actually needs.</p>
-          <p class="s-proof">Torob's local business map &amp; search</p>
+          <p>Websites and web apps that load fast, look right on every screen and are easy to grow.</p>
+        </article>
+        <article class="service">
+          <span class="s-icon">▲</span>
+          <h3>Android development</h3>
+          <p>A new Android app built from scratch, or improvements and new features for the app you already have.</p>
         </article>
         <article class="service">
           <span class="s-icon">■</span>
           <h3>Performance &amp; reliability</h3>
-          <p>Find what makes your product slow, fragile or hard to change, set measurable goals, and fix architecture, performance and testing.</p>
-          <p class="s-proof">~73% lower P99 latency · +70% push delivery</p>
-        </article>
-        <article class="service">
-          <span class="s-icon">◉</span>
-          <h3>Maps &amp; location features</h3>
-          <p>Store discovery, location search, map UI, geo data and map performance, from self-hosted map services to smooth rendering of thousands of points.</p>
-          <p class="s-proof">$92K/yr saved with an in-house map stack</p>
+          <p>Making a slow or unstable product faster, steadier and easier to change.</p>
         </article>
         <article class="service">
           <span class="s-icon">✦</span>
-          <h3>Automation &amp; AI workflows</h3>
-          <p>Spot repetitive manual work, connect the right tools, automate data handling and validate the results.</p>
-          <p class="s-proof">A year of manual data collection → a few hours</p>
+          <h3>Automation &amp; AI</h3>
+          <p>Automating repetitive work, and adding AI where it actually saves time or improves your product.</p>
         </article>
       </div>
 
@@ -343,10 +332,9 @@
       <p class="eyebrow">Skills</p>
       <h2>Toolbox</h2>
       <div class="skills-grid">
-        <div class="skill-card"><h3>Android apps</h3><ul class="tags"><li>Native Android apps</li><li>Kotlin &amp; Jetpack Compose</li><li>Modern, smooth interfaces</li><li>Video &amp; media</li><li>Notifications</li><li>Release &amp; updates</li></ul></div>
         <div class="skill-card"><h3>Websites &amp; web apps</h3><ul class="tags"><li>Websites</li><li>Web apps &amp; dashboards</li><li>React &amp; Next.js</li><li>Works on every screen</li><li>Fast loading</li></ul></div>
         <div class="skill-card"><h3>Backend &amp; integrations</h3><ul class="tags"><li>Python &amp; Django</li><li>APIs</li><li>Connecting third-party services</li><li>Databases</li></ul></div>
-        <div class="skill-card"><h3>Maps &amp; location</h3><ul class="tags"><li>Interactive maps</li><li>Address search</li><li>Thousands of places on one map</li><li>Lower map costs</li></ul></div>
+        <div class="skill-card"><h3>Android apps</h3><ul class="tags"><li>Native Android apps</li><li>Kotlin &amp; Jetpack Compose</li><li>Modern, smooth interfaces</li><li>Video &amp; media</li><li>Notifications</li><li>Release &amp; updates</li></ul></div>
         <div class="skill-card"><h3>Automation &amp; data</h3><ul class="tags"><li>Automating repetitive work</li><li>Data collection</li><li>Scripts &amp; internal tools</li></ul></div>
         <div class="skill-card"><h3>Quality &amp; reliability</h3><ul class="tags"><li>Automated tests</li><li>Crash monitoring</li><li>Speed improvements</li><li>Long-term maintainability</li></ul></div>
         <div class="skill-card soft"><h3>How I work</h3><ul class="tags"><li>Owning the project end to end</li><li>Understanding the business problem first</li><li>Clear communication</li><li>Measuring results</li><li>Teamwork</li><li>AI-assisted workflows</li></ul></div>
@@ -400,7 +388,6 @@
         <p>Tell me what you're trying to achieve. We can start by figuring out what would actually be useful to build.</p>
         <div class="paths">
           <a href="#contactForm" data-topic="Website / web app" class="path"><strong>I have a project</strong><span>Websites, apps, MVPs, automation</span></a>
-          <a href="#contactForm" data-topic="Full-time opportunity" class="path"><strong>I'm hiring</strong><span>Senior Android / Software Engineer roles</span></a>
         </div>
         <ul class="contact-list">
           <li><span>Email</span><a href="mailto:alimostaghimi.bo@gmail.com">alimostaghimi.bo@gmail.com</a></li>

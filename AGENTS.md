@@ -32,9 +32,16 @@ The same content lives in three HTML files:
 
 **One intended difference: the Skills (Toolbox) section.** On `index.html` and `fa.html` it is written for clients, in plain language with few technical terms. On `cv/index.html` it is the full technical list for employers. Don't copy one version over the other.
 
+Other intended differences:
+
+- **Services** (`#services`) exist only on `index.html` and `fa.html`: five short cards in this order: MVP & product, Web, Android, Performance & reliability, Automation & AI. Keep the descriptions short and general; no past-work details or proof lines.
+- **Contact** on `index.html` and `fa.html` has only the "I have a project" card (no hiring card).
+
+Open source projects, in this order on all three pages: Diacoo, TapFlow, Currency Exchanger. Don't add others unless Ali asks.
+
 Content shared through JavaScript only needs one edit:
 
-- Work project cards: `WORK_PROJECTS` in `script.js` (English) and `work` in `i18n-fa.js` (Persian). Update both.
+- Work project cards: `WORK_PROJECTS` in `script.js` (English) and `work` in `i18n-fa.js` (Persian). Update both. `FEATURED_WORK` in `script.js` lists the five cards shown before "Show more" (chosen by Ali); the rest load behind the button.
 - Recommendations: `TESTIMONIALS` in `script.js`; Persian role lines in `testimonialMeta` in `i18n-fa.js`.
 - Company names, LinkedIn links and logos: `COMPANIES` and `LOGOS` in `script.js`, Persian names in `i18n-fa.js`.
 
@@ -56,7 +63,7 @@ Content shared through JavaScript only needs one edit:
    python3 -m http.server 8765 --bind 127.0.0.1
    ```
    http://127.0.0.1:8765/, http://127.0.0.1:8765/fa.html and http://127.0.0.1:8765/cv/
-2. On each page: 15 work cards, 3 recommendations, no broken images, no console errors except missing `assets/work/` photos.
+2. On each page: 15 work cards (5 visible until "Show more"), 3 recommendations, no broken images, no console errors except missing `assets/work/` photos.
 3. Check `fa.html` at mobile width for horizontal overflow.
 4. Run `node --check script.js i18n-fa.js` after editing JavaScript.
 5. Search the changed files for a location or phone number before pushing (the repository is public).

@@ -467,3 +467,7 @@ a.co-logo:hover { transform: scale(1.06); }
 /* CV PAGE CONTACT */
 .cv-contact > p:not(.eyebrow) { color: var(--muted); font-size: 17px; }
 .cv-contact .hero-cta { margin: 24px 0 8px; }
+
+/* WORK: SHOW MORE */
+.work-more { display: flex; margin: 28px auto 0; }
+.work-more[hidden] { display: none; }

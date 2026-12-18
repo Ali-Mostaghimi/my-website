@@ -180,9 +180,23 @@ const T = Object.assign({
   readMore: "Read more",
   showLess: "Show less",
   allRecs: "See all recommendations on LinkedIn →",
+  showMoreWork: "Show {n} more projects",
+  showFewerWork: "Show fewer",
 }, I18N.labels);
 if (I18N.companies) Object.assign(COMPANIES, I18N.companies);
-const WORK = I18N.work || WORK_PROJECTS;
+// Work cards shown before "Show more", in this order. The rest follow.
+const FEATURED_WORK = [
+  "assets/work/torob-local-growth.png",
+  "assets/work/torob-notifications.png",
+  "assets/work/snappfood-biker-trip.png",
+  "assets/work/snappfood-message-box.png",
+  "assets/work/dictionary-crawler.png",
+];
+const WORK = (I18N.work || WORK_PROJECTS).map(p => ({ ...p, featured: FEATURED_WORK.includes(p.image) }))
+  .sort((a, b) => {
+    const ia = FEATURED_WORK.indexOf(a.image), ib = FEATURED_WORK.indexOf(b.image);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
 if (I18N.testimonialMeta) {
   I18N.testimonialMeta.forEach((m, i) => Object.assign(TESTIMONIALS[i], m));
 }
@@ -220,6 +234,7 @@ function renderWork() {
   for (const p of WORK) {
     const card = el("article", "work-card");
     card.dataset.company = p.company;
+    if (p.featured) card.dataset.featured = "";
 
     const media = el("div", "w-media noimg");
     const ph = el("div", "w-placeholder");
@@ -255,14 +270,35 @@ function renderWork() {
     grid.append(card);
   }
 
+  // "All" shows the featured cards plus a Show more button.
+  // A company filter shows every card of that company.
+  let filter = "all", expanded = false;
+  const extra = WORK.filter(p => !p.featured).length;
+  const more = el("button", "btn btn-ghost work-more");
+  more.type = "button";
+  grid.after(more);
+  function apply() {
+    grid.querySelectorAll(".work-card").forEach(c => {
+      c.hidden = filter === "all"
+        ? !expanded && !("featured" in c.dataset)
+        : c.dataset.company !== filter;
+    });
+    more.hidden = filter !== "all" || extra === 0;
+    more.textContent = expanded ? T.showFewerWork : T.showMoreWork.replace("{n}", extra.toLocaleString(document.documentElement.lang === "fa" ? "fa-IR" : "en"));
+  }
+  more.addEventListener("click", () => {
+    expanded = !expanded;
+    apply();
+    if (!expanded) document.getElementById("work").scrollIntoView();
+  });
   filters.addEventListener("click", e => {
     const b = e.target.closest(".filter");
     if (!b) return;
     filters.querySelectorAll(".filter").forEach(x => x.classList.toggle("active", x === b));
-    grid.querySelectorAll(".work-card").forEach(c => {
-      c.hidden = b.dataset.filter !== "all" && c.dataset.company !== b.dataset.filter;
-    });
+    filter = b.dataset.filter;
+    apply();
   });
+  apply();
 }
 
 const LINKEDIN_RECS = "https://www.linkedin.com/in/ali-mostaghimi/details/recommendations/";
